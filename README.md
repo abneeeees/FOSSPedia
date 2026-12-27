@@ -75,13 +75,13 @@ For Supabase, use the direct connection string (port `5432`) instead of the pool
 
 Pick one database option:
 
-- **Docker Compose (local default):** Start PostgreSQL with `compose.yaml`. If another Postgres server already uses port `5432`, skip Docker and use that server instead.
+- **Docker Compose (local default):** Start PostgreSQL 17 with `compose.yaml`. If another service already uses port `5432`, set `POSTGRES_PORT` (for example `POSTGRES_PORT=5433`) in `.env` and update the port in `DATABASE_URL` to match.
 
   ```bash
   docker compose up -d --wait
   ```
 
-  Stop the container with `docker compose down`, or stop it and wipe the local database volume with `docker compose down -v`.
+  Stop the container and keep your data with `docker compose down`. Use `docker compose down -v` only when you want to wipe the local database volume (you will need to re-run `bun run db:push` and `bun run seed` afterward).
 
 - **Native local PostgreSQL:** Point `DATABASE_URL` in `.env` at your existing local server (for example `postgresql://user:password@localhost:5432/fosspedia?schema=public`).
 - **Supabase:** Uncomment the Supabase direct URL in `.env.example` (port `5432`) and paste your project password and ref.
