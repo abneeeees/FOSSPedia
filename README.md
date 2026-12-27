@@ -52,7 +52,7 @@ bun install
 Copy `.env.example` to `.env` in the project root and set:
 
 ```env
-DATABASE_URL="postgresql://user:password@host:5432/dbname?schema=public"
+DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:5432/fosspedia?schema=public"
 AUTH_SECRET="replace-with-a-long-random-string"
 AUTH_GITHUB_ID=""
 AUTH_GITHUB_SECRET=""
@@ -71,7 +71,20 @@ bun -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 For Supabase, use the direct connection string (port `5432`) instead of the pooled connection string when running `bun run db:push`.
 
-### 3. Generate the Prisma client and push the schema
+### 3. Start PostgreSQL, generate the Prisma client, and push the schema
+
+Pick one database option:
+
+- **Docker Compose (local default):** Start PostgreSQL 17 with `compose.yaml`. If another service already uses port `5432`, set `POSTGRES_PORT` (for example `POSTGRES_PORT=5433`) in `.env` and update the port in `DATABASE_URL` to match.
+
+  ```bash
+  docker compose up -d --wait
+  ```
+
+  Stop the container and keep your data with `docker compose down`. Use `docker compose down -v` only when you want to wipe the local database volume (you will need to re-run `bun run db:push` and `bun run seed` afterward).
+
+- **Native local PostgreSQL:** Point `DATABASE_URL` in `.env` at your existing local server (for example `postgresql://user:password@localhost:5432/fosspedia?schema=public`).
+- **Supabase:** Uncomment the Supabase direct URL in `.env.example` (port `5432`) and paste your project password and ref.
 
 Generate the Prisma client first. This step does not need a running database, and `typecheck` and `build` require it on a fresh clone.
 
