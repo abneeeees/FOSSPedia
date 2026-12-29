@@ -1,4 +1,4 @@
-# FossPedia Quiz System
+# FOSSPedia Quiz System
 
 A scheduled live quiz platform built with Next.js.
 Organisers create quizzes with a start/end window, participants take part while the window is open,
